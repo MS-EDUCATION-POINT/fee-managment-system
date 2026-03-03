@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Receipt - MS Education Point</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .action-bar {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-weight: 600;
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="action-bar" id="actionBar" style="display: none;">
+        <button id="downloadBtn" class="btn btn-primary" onclick="downloadReceipt()"><i
+                class="fa-solid fa-download"></i> Download PDF</button>
+    </div>
+
+    <!-- The actual receipt to be printed/converted -->
+    <div id="receiptContent" style="display: none;">
+        <div class="receipt-container">
+            <div class="receipt-header">
+                <!-- Using the same base64 to avoid CORS issues if opened locally -->
+                <img id="logoImg" src="logo.jpg" alt="MS Education Point Logo" class="receipt-logo"
+                    crossorigin="anonymous">
+                <div class="receipt-header-text">
+                    <h2>MS Education Point</h2>
+                    <p>An Institute For CBSE / Bihar Board</p>
+                    <p>Taralahi village road near Durga Mandir, Darbhanga, Bihar, 846003</p>
+                    <p>Phone: +91 8407856765 | Email: mseducationpoint2021@gmail.com</p>
+                </div>
+            </div>
+            <div class="receipt-title">
+                <h3>FEE RECEIPT</h3>
+            </div>
+            <div class="receipt-details">
+                <div class="detail-row">
+                    <span>Receipt No:</span>
+                    <strong id="r_id">---</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Date:</span>
+                    <strong id="r_date">---</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Student Name:</span>
+                    <strong id="r_name">---</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Paid For Month:</span>
+                    <strong id="r_month">---</strong>
+                </div>
+            </div>
+
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th style="text-align: right;">Amount (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tuition Fee</td>
+                        <td style="text-align: right;" id="r_amount">0.00</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td><strong>Total Paid</strong></td>
+                        <td style="text-align: right;"><strong id="r_total">0.00</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="receipt-dues">
+                <p>Remaining Dues: <strong>₹ <span id="r_dues">0</span></strong></p>
+            </div>
+
+            <div class="receipt-footer">
+                <p>This is a computer-generated receipt.</p>
+                <div class="signature">Authorized Signatory</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingMessage">
+        <h3><i class="fa-solid fa-spinner fa-spin"></i> Loading receipt details...</h3>
+    </div>
+    <div id="errorMessage" class="error-message">
+        Receipt not found or invalid link.
+    </div>
+
+    <!-- Firebase App -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="receipt.js"></script>
+</body>
+
+</html>
